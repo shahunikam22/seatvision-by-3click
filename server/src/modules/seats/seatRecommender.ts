@@ -102,6 +102,7 @@ export function recommendBestSeats(
       const avgView = block.reduce((sum, s) => sum + s.viewScore, 0) / block.length;
       const avgOffsetX = block.reduce((sum, s) => sum + Math.abs(s.posX), 0) / block.length;
       const totalPricePaise = block.reduce((sum, s) => sum + s.effectivePricePaise, 0);
+      const centerBonus = Math.max(0, 0.3 - avgOffsetX * 0.12);
 
       let zoneBonus = 0;
       const reasons: string[] = [];
@@ -140,9 +141,9 @@ export function recommendBestSeats(
         rightSeat.status === "AVAILABLE" &&
         !rightSeat.isAisle &&
         (i + partySize + 1 >= rowSeats.length || rowSeats[i + partySize + 1].status !== "AVAILABLE");
-      const orphanPenalty = leftOrphan || rightOrphan ? 0.35 : 0;
+      const orphanPenalty = leftOrphan || rightOrphan ? 0.25 : 0;
 
-      const matchScore = Math.round((avgView + zoneBonus - orphanPenalty) * 100) / 100;
+      const matchScore = Math.round((avgView + zoneBonus + centerBonus - orphanPenalty) * 100) / 100;
 
       candidates.push({
         seatIds: block.map((s) => s.id),

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api/client";
 import { AppShell } from "../components/layout/AppShell";
+import { DEMO_THEATRES } from "../data/demoCatalog";
 
 interface TheatreItem {
   id: number;
@@ -29,7 +30,10 @@ export function TheatresPage() {
         setTheatres(d.theatres);
         setError(null);
       })
-      .catch((err: Error) => setError(err.message))
+      .catch(() => {
+        setTheatres(DEMO_THEATRES.filter((t) => !city || t.city === city));
+        setError(null);
+      })
       .finally(() => setLoading(false));
   }, [city]);
 

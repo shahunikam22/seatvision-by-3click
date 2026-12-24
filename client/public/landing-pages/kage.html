@@ -4364,7 +4364,7 @@ function wireNav() {
      one link per section in matching order. With five links over four chapters
      every entry past the third lit for its neighbour: standing in Afterlight
      highlighted Stories. Reading the destination cannot drift. */
-  const linkSec = links.map(l => SECS.indexOf(document.querySelector(l.getAttribute('href'))));
+  const linkSec = links.map(l => { const h = l.getAttribute('href'); return h && h.startsWith('#') ? SECS.indexOf(document.querySelector(h)) : -1; });
   window.addEventListener('scroll', () => {
     const y = scrollY;
     nav.classList.toggle('stuck', y > 40);
@@ -4815,10 +4815,15 @@ else addEventListener('DOMContentLoaded', boot);
 <style>
   .nav-link.sv-nav-book {
     color: #fff;
-    padding: 6px 14px;
+    padding: 8px 16px;
+    line-height: 1.25;
     border-radius: 999px;
     background: var(--vermilion, #e0231c);
     transition: background .18s ease, transform .14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    overflow: visible;
   }
   .nav-link.sv-nav-book:hover {
     background: #f2352d;

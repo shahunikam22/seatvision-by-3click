@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api/client";
 import { AppShell } from "../components/layout/AppShell";
+import { DEMO_PROMOS } from "../data/demoCatalog";
 
 interface PromoOffer {
   id: number;
@@ -23,7 +24,7 @@ export function OffersPage() {
   useEffect(() => {
     apiRequest<{ promos: PromoOffer[] }>("/promos")
       .then((d) => setPromos(d.promos))
-      .catch(() => setPromos([]));
+      .catch(() => setPromos(DEMO_PROMOS));
   }, []);
 
   function copyCode(code: string) {

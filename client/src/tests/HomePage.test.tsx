@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const capturedProps = vi.fn();
 
-vi.mock("@designcodeio/threeui", () => ({
+vi.mock("@designcodeio/threeui/components/KageLandingPage", () => ({
   KageLandingPage: (props: Record<string, unknown>) => {
     capturedProps(props);
     return <div data-testid="kage-landing-mock">SeatVision KageLandingPage</div>;

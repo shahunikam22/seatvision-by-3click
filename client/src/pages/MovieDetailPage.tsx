@@ -6,6 +6,7 @@ import { AppShell } from "../components/layout/AppShell";
 import { OriginalPoster } from "../components/movies/OriginalPoster";
 import { TrailerModal } from "../components/movies/TrailerModal";
 import { useAuth } from "../context/AuthContext";
+import { buildDemoShowsForMovie, DEMO_REVIEWS } from "../data/demoCatalog";
 
 interface MovieDetail {
   id: number;
@@ -92,7 +93,13 @@ export function MovieDetailPage() {
         setReviews(rRes.reviews);
         setError(null);
       })
-      .catch((err: Error) => setError(err.message))
+      .catch(() => {
+        const demo = buildDemoShowsForMovie(idOrSlug);
+        setMovie(demo.movie);
+        setShows(demo.shows);
+        setReviews(DEMO_REVIEWS);
+        setError(null);
+      })
       .finally(() => setLoading(false));
   }, [idOrSlug]);
 

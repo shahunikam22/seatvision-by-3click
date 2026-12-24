@@ -1,6 +1,6 @@
 import type { FormEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AppShell } from "../components/layout/AppShell";
+import { AppShell } from "../layout/AppShell";
 
 interface AuthFormCardProps {
   portalLabel: string;

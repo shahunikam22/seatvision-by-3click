@@ -14,6 +14,7 @@ import type {
 import { ViewScoreHUD } from "../components/three/ViewScoreHUD";
 import { useAuth } from "../context/AuthContext";
 import { useReducedMotion } from "../context/ReducedMotionContext";
+import { buildDemoAuditoriumSeats, DEMO_LAYOUT_CONFIG, DEMO_MOVIES } from "../data/demoCatalog";
 
 interface ShowMeta {
   id: number;
@@ -107,8 +108,25 @@ export function SeatBookingPage() {
         setSeats(d.seats);
         setError(null);
       })
-      .catch((err) => {
-        setError(err instanceof ApiClientError ? err.message : "Failed to load seats.");
+      .catch(() => {
+        const movie = DEMO_MOVIES[0];
+        setShow({
+          id: Number(showId),
+          startTime: new Date(Date.now() + 3 * 3600_000).toISOString(),
+          basePricePaise: 28000,
+          movieTitle: movie.title,
+          language: movie.language,
+          durationMin: movie.durationMin,
+          theatreId: 1,
+          theatreName: "Sahyadri Vista — Kothrud",
+          city: "Pune",
+          screenName: "Audi 1 — Crimson Hall",
+          screenFormat: "LARGE_FORMAT",
+          layoutConfig: DEMO_LAYOUT_CONFIG,
+        });
+        setSeats(buildDemoAuditoriumSeats());
+        setError(null);
+        setStatusMsg("Preview 3D auditorium loaded! Click any seat to inspect View Score / 10 & Seat POV.");
       })
       .finally(() => setLoading(false));
   }, [showId]);

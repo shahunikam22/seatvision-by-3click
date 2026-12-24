@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ApiClientError, apiRequest } from "../api/client";
-import { getSocket } from "../api/socket";
-import { AppShell } from "../components/layout/AppShell";
-import { useAuth } from "../context/AuthContext";
+import { ApiClientError, apiRequest } from "../../api/client";
+import { getSocket } from "../../api/socket";
+import { AppShell } from "../../components/layout/AppShell";
+import { useAuth } from "../../context/AuthContext";
 
 type AdvTab = "assistant" | "voice" | "room" | "sound" | "comfort" | "exits" | "ar" | "vr";
 
@@ -158,7 +158,7 @@ export function AdvancedHubPage({ initialTab = "assistant" }: { initialTab?: Adv
         }),
       });
       setComfortMsg(res.message);
-    } catch (err) {
+    } catch (err: unknown) {
       setComfortMsg(err instanceof ApiClientError ? err.message : "Sign in to save comfort preferences.");
     }
   }

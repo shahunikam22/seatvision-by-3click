@@ -41,10 +41,17 @@ export function parseVoiceBookingIntent(transcript: string, lang: "en" | "hi" | 
         ? "ORDER_FOOD"
         : "RECOMMEND_SEATS";
 
+  const cityLabels: Record<string, { en: string; hi: string; mr: string }> = {
+    Pune: { en: "Pune", hi: "पुणे", mr: "पुणे" },
+    Mumbai: { en: "Mumbai", hi: "मुंबई", mr: "मुंबई" },
+    Bengaluru: { en: "Bengaluru", hi: "बेंगलुरु", mr: "बंगळुरू" },
+  };
+  const localizedCity = city ? cityLabels[city]?.[lang] ?? city : null;
+
   const replyMap = {
-    en: `Got it! Looking for ${partySize} ${zone.toLowerCase()} seat(s)${city ? ` in ${city}` : ""}${requireWheelchair ? " with wheelchair access" : ""}.`,
-    hi: `समझ गया! ${city ? `${city} में ` : ""}${partySize} ${zone === "CENTER" ? "बीच की" : zone === "BACK" ? "पीछे की" : "आगे की"} सीट${requireWheelchair ? " (व्हीलचेयर सुविधा के साथ)" : ""} खोज रहा हूँ।`,
-    mr: `समजले! ${city ? `${city} मध्ये ` : ""}${partySize} ${zone === "CENTER" ? "मधल्या" : zone === "BACK" ? "मागच्या" : "पुढच्या"} सीट्स${requireWheelchair ? " (व्हीलचेअर सुविधेसह)" : ""} शोधत आहे.`,
+    en: `Got it! Looking for ${partySize} ${zone.toLowerCase()} seat(s)${localizedCity ? ` in ${localizedCity}` : ""}${requireWheelchair ? " with wheelchair access" : ""}.`,
+    hi: `समझ गया! ${localizedCity ? `${localizedCity} में ` : ""}${partySize} ${zone === "CENTER" ? "बीच की" : zone === "BACK" ? "पीछे की" : "आगे की"} सीट${requireWheelchair ? " (व्हीलचेयर सुविधा के साथ)" : ""} खोज रहा हूँ।`,
+    mr: `समजले! ${localizedCity ? `${localizedCity} मध्ये ` : ""}${partySize} ${zone === "CENTER" ? "मधल्या" : zone === "BACK" ? "मागच्या" : "पुढच्या"} सीट्स${requireWheelchair ? " (व्हीलचेअर सुविधेसह)" : ""} शोधत आहे.`,
   };
 
   return { lang, intent, partySize, zone, city, requireWheelchair, requireAisle, requireLowClimb, reply: replyMap[lang] };

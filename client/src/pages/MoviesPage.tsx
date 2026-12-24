@@ -6,6 +6,7 @@ import { AppShell } from "../components/layout/AppShell";
 import { OriginalPoster } from "../components/movies/OriginalPoster";
 import { TrailerModal } from "../components/movies/TrailerModal";
 import { useCity } from "../context/CityContext";
+import { DEMO_MOVIES } from "../data/demoCatalog";
 
 interface MovieSummary {
   id: number;
@@ -43,6 +44,7 @@ export function MoviesPage() {
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [previewMode, setPreviewMode] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -57,10 +59,19 @@ export function MoviesPage() {
           setMovies(d.movies);
           setHeroIdx(0);
           setError(null);
+          setPreviewMode(false);
         }
       })
-      .catch((err: Error) => {
-        if (active) setError(err.message);
+      .catch(() => {
+        if (active) {
+          const filtered = DEMO_MOVIES.filter(
+            (m) => language === "All" || m.language === language,
+          );
+          setMovies(filtered);
+          setHeroIdx(0);
+          setPreviewMode(true);
+          setError(null);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -186,6 +197,12 @@ export function MoviesPage() {
           </select>
         </div>
       </div>
+
+      {previewMode && (
+        <div role="status" className="sv-alert" style={{ marginTop: "0.75rem", background: "rgba(214,158,46,0.12)", borderColor: "rgba(214,158,46,0.45)", color: "#fcd34d" }}>
+          Showing interactive preview catalog (no database connected yet). Add your Supabase <code>DATABASE_URL</code> in <code>server/.env</code> to enable live bookings &amp; persistence.
+        </div>
+      )}
 
       {error && (
         <div role="alert" className="sv-alert sv-alert-error" style={{ marginTop: "1rem" }}>

@@ -1,4 +1,4 @@
-import { KageLandingPage } from "@designcodeio/threeui";
+import { KageLandingPage } from "@designcodeio/threeui/components/KageLandingPage";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
