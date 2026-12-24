@@ -1,0 +1,26 @@
+{
+  "name": "seatvision-by-3click",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SeatVision by 3click — Multi-theatre 3D seat booking platform & MIS suite",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build:server": "npm --workspace server run build",
+    "build:client": "npm --workspace client run build",
+    "typecheck:server": "npm --workspace server run typecheck",
+    "typecheck:client": "npm --workspace client run typecheck",
+    "test:server": "npm --workspace server run test",
+    "test:client": "npm --workspace client run test",
+    "db:migrate": "npm --workspace server run db:migrate",
+    "db:seed": "npm --workspace server run db:seed",
+    "db:reset": "npm --workspace server run db:migrate && npm --workspace server run db:seed"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
