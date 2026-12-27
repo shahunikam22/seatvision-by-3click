@@ -1,5 +1,5 @@
 import { KageLandingPage } from "@designcodeio/threeui/components/KageLandingPage";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 const ALLOWED_ROUTES = new Set([
@@ -23,11 +23,22 @@ const ALLOWED_ROUTES = new Set([
  * SeatVision by 3click Home Page
  * Renders ThreeUI Community's KageLandingPage (MIT License, Copyright (c) 2026 Meng To)
  * using the exact requested typography & color props.
- * The adapted public/landing-pages/kage.html preserves layout, scroll scenes, motion,
- * MIT license header, and credits ThreeUI.
+ * Supports both root hosting (Vercel/Netlify/localhost) and subpath hosting (GitHub Pages).
  */
 export function HomePage() {
   const navigate = useNavigate();
+  const shellRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL || "/";
+    if (base !== "/") {
+      const iframe = shellRef.current?.querySelector("iframe");
+      const targetSrc = `${base}landing-pages/kage.html`;
+      if (iframe && iframe.getAttribute("src") !== targetSrc) {
+        iframe.setAttribute("src", targetSrc);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -44,7 +55,7 @@ export function HomePage() {
   }, [navigate]);
 
   return (
-    <div className="sv-home-shell" aria-label="SeatVision by 3click home">
+    <div ref={shellRef} className="sv-home-shell" aria-label="SeatVision by 3click home">
       <KageLandingPage
         className="sv-home-frame"
         headingFont="onest"

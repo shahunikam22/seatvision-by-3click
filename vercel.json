@@ -1,10 +1,12 @@
 {
-  "installCommand": "npm install",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci || npm install",
   "buildCommand": "npm run build:client",
   "outputDirectory": "client/dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|landing-pages/|favicon.ico).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
