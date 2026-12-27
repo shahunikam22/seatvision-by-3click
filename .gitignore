@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+# Avoid Windows-vs-Linux Rollup optional-dep lockfile mismatch (npm/cli#4828)
+package-lock.json
 
 # Build output
 dist/

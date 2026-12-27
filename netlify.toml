@@ -1,5 +1,5 @@
 [build]
-  command = "npm install && npm run build:client"
+  command = "rm -rf package-lock.json node_modules && npm install --include=optional && npm run build:client"
   publish = "client/dist"
 
 [[redirects]]
